@@ -53,7 +53,7 @@ export const handleSelectDrag = (state: State) => {
       }
     })
 
-    if (state.keys.shift) {
+    if (state.keys.Shift) {
       toggleSelected( ids )
     } else {
       setSelected( ids )
