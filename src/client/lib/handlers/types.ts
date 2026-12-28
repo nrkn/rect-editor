@@ -1,21 +1,21 @@
 import { Point } from '../geometry/types'
 
-export type HandleClick = ( 
+export type HandleClick = (
   name: string,
   el: HTMLElement,
   onClick: OnHandleClick,
   options?: Partial<HandleClickOptions>
 ) => Handler
 
-export type OnHandleClick<T = void> = ( 
-  point: Point, button: number, e: MouseEvent  
+export type OnHandleClick<T = void> = (
+  point: Point, button: number, e: MouseEvent
 ) => T
 
 export type HandleClickOptions = {
-  transformPoint: ( p: Point ) => Point
+  transformPoint: (p: Point) => Point
   predicate: ClickPredicate
   minDragDistance: number
-  minDragTime: number  
+  minDragTime: number
 }
 
 export type ClickPredicate = OnHandleClick<boolean>
@@ -34,14 +34,13 @@ export type DragOptions = {
   onEnd: OnHandleDrag
   transformPoint: DragTransformPoint
   predicate: DragPredicate
-  redrawOnKey?: string
 }
 
-export type DragTransformPoint = ( p: Point ) => Point
+export type DragTransformPoint = (p: Point) => Point
 
-export type DragPredicate = ( e: MouseEvent, type: DragEventType ) => boolean
+export type DragPredicate = (e: MouseEvent, type: DragEventType) => boolean
 
-export type OnHandleDrag = ( start: Point, end: Point, prev: Point ) => void
+export type OnHandleDrag = (start: Point, end: Point, prev: Point) => void
 
 export type Handler = {
   name: () => string

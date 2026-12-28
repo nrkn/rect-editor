@@ -1,9 +1,10 @@
 import { attr, strictSelect } from '../../lib/dom/util'
-import { createLine, normalizeLine } from '../../lib/geometry/line'
+import { rectFromPoints } from '../../lib/geometry/rect'
 import { Point, Rect } from '../../lib/geometry/types'
 import { DragPredicate, DragTransformPoint } from '../../lib/handlers/types'
 import { State } from '../../types'
 import { handleAppDrag } from './handle-app-drag'
+import { RectDragHandler, RectDragOptions } from './types'
 
 export const handleAppRectDrag = (
   name: string,
@@ -12,26 +13,38 @@ export const handleAppRectDrag = (
   transformPoint: DragTransformPoint,
   createDragRect: () => SVGRectElement,
   onEndRect: (rect: Rect) => void,
-  { squareOnShift = false } = {}
+  opts: Partial<RectDragOptions> = {}
 ) => {
+  const { getRect = rectFromPoints } = opts
+
   const rectsEl = strictSelect<SVGGElement>('#rects')
 
   let dragRect: Rect | null = null
-  let rectEl: SVGRectElement | null = null 
+  let rectEl: SVGRectElement | null = null
+  let points: [Point, Point] | null = null
 
   const onStart = () => {
-    if( rectEl !== null ) rectEl.remove()
+    if (rectEl !== null) rectEl.remove()
   }
 
   const onDrag = (start: Point, end: Point) => {
+    points = [start, end]
+
     if (rectEl === null) {
       rectEl = createDragRect()
 
       rectsEl.after(rectEl)
     }
 
-    dragRect = getDragRect(start, end, squareOnShift && state.keys.Shift)
+    dragRect = getRect(start, end)
+
     attr(rectEl, dragRect)
+  }
+
+  const redraw = () => {
+    if (points === null) return
+
+    onDrag(...points)
   }
 
   const onEnd = () => {
@@ -45,31 +58,14 @@ export const handleAppRectDrag = (
 
     rectEl = null
     dragRect = null
+    points = null
   }
 
-  return handleAppDrag(name, state, onDrag, {
-    onStart, onEnd, transformPoint, predicate,
-    redrawOnKey: squareOnShift ? 'Shift' : undefined
+  const handler = handleAppDrag(name, state, onDrag, {
+    onStart, onEnd, transformPoint, predicate
   })
-}
 
-const getDragRect = (start: Point, end: Point, square: boolean): Rect => {
-  const line = normalizeLine(createLine(start, end))
+  const rectDragHandler: RectDragHandler = Object.assign(handler, { redraw })
 
-  const { x1: x, y1: y } = line
-  const width = line.x2 - line.x1
-  const height = line.y2 - line.y1
-
-  if (square) {
-    const side = Math.max(width, height)
-
-    return {
-      x: end.x < start.x ? start.x - side : start.x,
-      y: end.y < start.y ? start.y - side : start.y,
-      width: side,
-      height: side
-    }
-  }
-
-  return { x, y, width, height }
+  return rectDragHandler
 }

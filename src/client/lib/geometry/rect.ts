@@ -343,3 +343,27 @@ export const flipRectInBounds = <T extends Rect>(
 
   return rect
 }
+
+export const rectFromPoints = (a: Point, b: Point) => {
+  const x = Math.min(a.x, b.x)
+  const y = Math.min(a.y, b.y)
+  const width = Math.abs(b.x - a.x)
+  const height = Math.abs(b.y - a.y)
+
+  const rect: Rect = { x, y, width, height }
+
+  return rect
+}
+
+export const squareFromPoints = (start: Point, end: Point) => {
+  const side = Math.max(
+    Math.abs(end.x - start.x), Math.abs(end.y - start.y)
+  )
+
+  const x = end.x < start.x ? start.x - side : start.x
+  const y = end.y < start.y ? start.y - side : start.y
+
+  const rect: Rect = { x, y, width: side, height: side }
+
+  return rect
+}
