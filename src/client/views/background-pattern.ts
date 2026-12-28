@@ -17,14 +17,14 @@ export const updateBackgroundImagePattern = (
     strictSelect<SVGPatternElement>('#backgroundImagePattern')
   )
 ) => {
-  const imageEl = strictSelect( 'image', backgroundImagePatternEl )
+  const imageEl = strictSelect('image', backgroundImagePatternEl)
 
   const { image } = backgroundImage
   const { src: href } = image
 
-  const fitData = fitAndPosition( documentSize, image, 'contain' )
+  const fitData = fitAndPosition(documentSize, image, 'contain')
 
-  attr( backgroundImagePatternEl, { x: 0, y: 0 }, documentSize )
+  attr(backgroundImagePatternEl, { x: 0, y: 0 }, documentSize)
 
-  attr( imageEl, fitData, { href } )
+  attr(imageEl, fitData, { href })
 }

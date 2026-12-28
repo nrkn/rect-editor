@@ -6,33 +6,33 @@ export const createCommands = <T>(): Commands<T> => {
     nextIndex: 0
   }
 
-  const add = ( command: T ) => 
-    addCommand( commands, command )
+  const add = (command: T) =>
+    addCommand(commands, command)
 
-  const nextUndo  = () => nextUndoCommand( commands )
-  const nextRedo = () => nextRedoCommand( commands )  
+  const nextUndo = () => nextUndoCommand(commands)
+  const nextRedo = () => nextRedoCommand(commands)
 
   return { add, nextUndo, nextRedo }
 }
 
-const addCommand =  <T>( 
-  commands: CommandList<T>, 
+const addCommand = <T>(
+  commands: CommandList<T>,
   command: T
 ) => {
   const { nextIndex } = commands
 
-  commands.list = [ ...commands.list.slice( 0, nextIndex ), command ]
+  commands.list = [...commands.list.slice(0, nextIndex), command]
   commands.nextIndex = commands.list.length
 }
 
-const nextUndoCommand = <T>( 
+const nextUndoCommand = <T>(
   commands: CommandList<T>
 ) => {
   const { list } = commands
 
-  if( list.length === 0 || commands.nextIndex === 0 ) return
+  if (list.length === 0 || commands.nextIndex === 0) return
 
-  const command = list[ commands.nextIndex - 1 ]
+  const command = list[commands.nextIndex - 1]
 
   commands.nextIndex--
 
@@ -44,9 +44,9 @@ const nextRedoCommand = <T>(
 ) => {
   const { list, nextIndex } = commands
 
-  if( list.length === 0 || nextIndex >= list.length ) return
+  if (list.length === 0 || nextIndex >= list.length) return
 
-  const command = list[ commands.nextIndex ]
+  const command = list[commands.nextIndex]
 
   commands.nextIndex++
 

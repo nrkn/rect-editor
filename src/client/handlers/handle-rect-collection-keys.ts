@@ -1,8 +1,8 @@
 import { createHandler } from '../lib/handlers/create-handler'
 import { State } from '../types'
 
-export const handleRectCollectionKeys = ( state: State ) => { 
-  const down = ( e: KeyboardEvent ) => {
+export const handleRectCollectionKeys = (state: State) => {
+  const down = (e: KeyboardEvent) => {
     const lower = e.key.toLowerCase()
 
     if (state.keys.Control && lower === 'z') {
@@ -15,12 +15,12 @@ export const handleRectCollectionKeys = ( state: State ) => {
   }
 
   const enabler = () => {
-    document.addEventListener( 'keydown', down )
+    document.addEventListener('keydown', down)
   }
 
   const disabler = () => {
-    document.removeEventListener( 'keydown', down )
+    document.removeEventListener('keydown', down)
   }
 
-  return createHandler( 'rect-collection-keys', enabler, disabler )
+  return createHandler('rect-collection-keys', enabler, disabler)
 }

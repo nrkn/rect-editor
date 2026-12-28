@@ -5,15 +5,15 @@ import { getAppRects } from './util'
 
 export const handleStyles = (state: State) => {
   const toolsEl = strictSelect<HTMLFormElement>('#tools > form')
- 
+
   const updateSelected = () => {
     const styleRadios = strictFormRadioNodes(toolsEl, 'fill')
-    
-    if( styleRadios.value === state.currentStyleId() ) return
 
-    state.currentStyleId( styleRadios.value )
+    if (styleRadios.value === state.currentStyleId()) return
 
-    if( state.mode() !== 'select' ) return
+    state.currentStyleId(styleRadios.value)
+
+    if (state.mode() !== 'select') return
 
     const ids = state.selector.actions.get()
 
@@ -30,12 +30,12 @@ export const handleStyles = (state: State) => {
   }
 
   const enabler = () => {
-    toolsEl.addEventListener( 'change', updateSelected )
+    toolsEl.addEventListener('change', updateSelected)
   }
 
   const disabler = () => {
-    toolsEl.removeEventListener( 'change', updateSelected )
+    toolsEl.removeEventListener('change', updateSelected)
   }
 
-  return createHandler( 'styles', enabler, disabler )
+  return createHandler('styles', enabler, disabler)
 }

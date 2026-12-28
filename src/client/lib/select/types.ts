@@ -1,6 +1,6 @@
 import { Disposable, Listener } from '../events/types'
 
-export type ModifySelection<T = string> = ( values: T[] ) => void
+export type ModifySelection<T = string> = (values: T[]) => void
 
 export type SelectActions<T = string> = {
   add: ModifySelection<T>

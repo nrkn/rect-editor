@@ -18,8 +18,8 @@ export const handleSelectChange = (state: State) => {
     const existing = document.querySelector<SVGGElement>('#resizer')
 
     if (ids.length === 0) {
-      if( lastStyleId !== '' ){
-        state.currentStyleId( lastStyleId )
+      if (lastStyleId !== '') {
+        state.currentStyleId(lastStyleId)
         lastStyleId = ''
       }
 
@@ -33,10 +33,10 @@ export const handleSelectChange = (state: State) => {
       id => strictSelect<SVGRectElement>(`#${id}`, rectsEl)
     )
 
-    const [ first ] = rectEls
+    const [first] = rectEls
 
     lastStyleId = state.currentStyleId()
-    state.currentStyleId( first.dataset.style )
+    state.currentStyleId(first.dataset.style)
 
     const rectElRects = rectEls.map(getRectElRect)
 
@@ -60,13 +60,13 @@ export const handleSelectChange = (state: State) => {
   }
 
   const enabler = () => {
-    state.selector.on( handler )
+    state.selector.on(handler)
   }
 
   const disabler = () => {
-    state.selector.off( handler )
+    state.selector.off(handler)
     lastStyleId = ''
   }
 
-  return createHandler( 'selection', enabler, disabler )
+  return createHandler('selection', enabler, disabler)
 }

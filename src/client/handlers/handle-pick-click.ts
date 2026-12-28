@@ -5,33 +5,33 @@ import { getAllRectIds, getAppRects } from './util'
 import { rectContainsPoint } from '../lib/geometry/rect'
 import { updateStyles } from '../views/styles'
 
-export const handlePickClick = (state: State) => {  
-  const click: OnHandleClick = (point, _button) => {    
+export const handlePickClick = (state: State) => {
+  const click: OnHandleClick = (point, _button) => {
     const ids = getAllRectIds()
 
-    if( ids.length === 0 ){
+    if (ids.length === 0) {
       return
     }
 
-    const appRects = getAppRects( ids ).filter( appRect => {
-      return rectContainsPoint( appRect, point )
+    const appRects = getAppRects(ids).filter(appRect => {
+      return rectContainsPoint(appRect, point)
     })
 
-    if( appRects.length > 0 ){
-      const last = appRects[ appRects.length - 1 ]
-      
-      state.currentStyleId( last['data-style'] )
+    if (appRects.length > 0) {
+      const last = appRects[appRects.length - 1]
 
-      updateStyles( state )
+      state.currentStyleId(last['data-style'])
+
+      updateStyles(state)
     }
   }
 
-  const predicate: ClickPredicate = ( _point, button ) => {
+  const predicate: ClickPredicate = (_point, button) => {
     if (state.mode() !== 'pick') return false
     if (button !== 0) return false
 
     return true
   }
 
-  return handleAppClick( 'pick-click', state, click, predicate )
+  return handleAppClick('pick-click', state, click, predicate)
 }

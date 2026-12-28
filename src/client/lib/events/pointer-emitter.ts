@@ -17,85 +17,85 @@ export const createPointerEmitter = (
   const tap = createEmitter<PointerEmitterEvent>()
 
   let isDragging = false
-  let isAttached = false  
+  let isAttached = false
   let lastTime: number
   let lastPosition: Point | null
 
-  const downListener = ( e: MouseEvent ) => {
+  const downListener = (e: MouseEvent) => {
     isDragging = true
 
-    const event = createEvent( e )
+    const event = createEvent(e)
     const { x, y } = event.position
-    
+
     lastPosition = { x, y }
     lastTime = Date.now()
 
-    down.emit( event )
+    down.emit(event)
   }
 
-  const upListener = ( e: MouseEvent ) => {
+  const upListener = (e: MouseEvent) => {
     const wasDragging = isDragging
 
-    const event = createEvent( e )
+    const event = createEvent(e)
 
-    if( wasDragging || event.isInside ){
-      up.emit( event )
+    if (wasDragging || event.isInside) {
+      up.emit(event)
     }
 
     if (lastPosition != null) {
       const nowTime = Date.now()
       const delta = nowTime - lastTime
       const { x: x1, y: y1 } = event.position
-      const { x: x2, y: y2 } = lastPosition 
+      const { x: x2, y: y2 } = lastPosition
 
       const dist = distance({ x1, y1, x2, y2 })
-      
+
       if (delta <= tapDelay && dist < tapDistanceThreshold) {
-        tap.emit( event )
+        tap.emit(event)
       }
-      
+
       lastPosition = null
     }
 
     isDragging = false
   }
 
-  const moveListener = ( e: MouseEvent ) => {
-    const event = createEvent( e )    
+  const moveListener = (e: MouseEvent) => {
+    const event = createEvent(e)
 
-    if( isDragging || event.isInside ){
-      move.emit( event )
+    if (isDragging || event.isInside) {
+      move.emit(event)
     }
   }
 
   const enable = () => {
-    if( isAttached ) return
+    if (isAttached) return
 
-    target.addEventListener('mousedown', downListener, { passive: true }  )
+    target.addEventListener('mousedown', downListener, { passive: true })
     window.addEventListener('mouseup', upListener, { passive: true })
     window.addEventListener('mousemove', moveListener, { passive: true })
 
-    if( preventDefault ){
-      window.addEventListener( 
-        'dragstart', preventDefaultListener, { passive: false } 
+    if (preventDefault) {
+      window.addEventListener(
+        'dragstart', preventDefaultListener, { passive: false }
       )
 
       document.addEventListener(
         'touchmove', preventDefaultListener, { passive: false }
-      )      
+      )
     }
 
     isAttached = true
   }
 
-  const preventDefaultListener = ( event: Event ) => {
+  const preventDefaultListener = (event: Event) => {
     event.preventDefault()
 
     return false
   }
 
   const disable = () => {
-    if( !isAttached ) return
+    if (!isAttached) return
 
     target.removeEventListener('mousedown', downListener)
     window.removeEventListener('mouseup', upListener)
@@ -109,14 +109,14 @@ export const createPointerEmitter = (
     isAttached = false
   }
 
-  const createEvent = (  mouseEvent: MouseEvent ) => {
+  const createEvent = (mouseEvent: MouseEvent) => {
     const { button } = mouseEvent
     const bounds = target.getBoundingClientRect()
-    const position = getPosition( mouseEvent, bounds )
-    const isInside = rectContainsPoint( bounds, position )
+    const position = getPosition(mouseEvent, bounds)
+    const isInside = rectContainsPoint(bounds, position)
 
-    const event: PointerEmitterEvent = { 
-      position, isDragging, isInside, button, mouseEvent 
+    const event: PointerEmitterEvent = {
+      position, isDragging, isInside, button, mouseEvent
     }
 
     return event
@@ -127,12 +127,12 @@ export const createPointerEmitter = (
   return { up, down, move, tap, enable, disable }
 }
 
-const getPosition = ( event: MouseEvent, bounds: DOMRect ) => {
+const getPosition = (event: MouseEvent, bounds: DOMRect) => {
   const { clientX, clientY } = event
   const x = clientX - bounds.left
-  const y = clientY - bounds.top  
+  const y = clientY - bounds.top
   const point: Point = { x, y }
-  
+
   return point
 }
 

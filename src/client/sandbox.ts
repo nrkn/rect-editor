@@ -1,7 +1,7 @@
 import { defaultGrid, defaultSnap } from './consts.js'
 import { createAppEls } from './views/app.js'
-import { 
-  createDocumentEl, updateBodyTransform, updateDocumentSize 
+import {
+  createDocumentEl, updateBodyTransform, updateDocumentSize
 } from './views/document.js'
 
 import { hideModal } from './views/modal.js'
@@ -57,7 +57,7 @@ const newApp = (
     listenVisualGrid: noop
   }
 
-  const state = createState([], listeners as StateListeners )
+  const state = createState([], listeners as StateListeners)
 
   state.documentSize(documentSize)
 
@@ -114,7 +114,7 @@ const newApp = (
         }
 
         newApp({ rects, snap, documentSize })
-      } catch (err:any) {
+      } catch (err: any) {
         alert(err.message || 'An unknown error occurred')
       }
     },

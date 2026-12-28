@@ -3,9 +3,9 @@ import { rect, g } from '../lib/dom/s'
 import { setRectElRect, strictSelect } from '../lib/dom/util'
 import { yPositionNames, xPositionNames } from '../lib/geometry/consts'
 import { Rect, Point, XPosition, YPosition } from '../lib/geometry/types'
-import { getYPosition, getXPosition} from '../lib/geometry/position'
+import { getYPosition, getXPosition } from '../lib/geometry/position'
 
-export const createResizer = ( 
+export const createResizer = (
   bounds: Rect, handleSize: number
 ) => {
   const outlineEl = rect(
@@ -18,7 +18,7 @@ export const createResizer = (
     ...createHandles()
   )
 
-  updateResizer( bounds, handleSize, groupEl )
+  updateResizer(bounds, handleSize, groupEl)
 
   return groupEl
 }
@@ -30,11 +30,11 @@ const createHandles = () => {
     yName => {
       xPositionNames.forEach(
         xName => {
-          if( yName === 'yCenter' && xName === 'xCenter' ) return
+          if (yName === 'yCenter' && xName === 'xCenter') return
 
-          const handle = createHandle( xName, yName )
+          const handle = createHandle(xName, yName)
 
-          handles.push( handle )
+          handles.push(handle)
         }
       )
     }
@@ -43,12 +43,12 @@ const createHandles = () => {
   return handles
 }
 
-const createHandle = ( 
+const createHandle = (
   xName: XPosition, yName: YPosition
-) => { 
+) => {
   const handleEl = rect(
-    { 
-      class: [ 'handle', xName, yName ].join( ' ' ),
+    {
+      class: ['handle', xName, yName].join(' '),
       stroke: 'rgba(64, 128, 255, 1)',
       fill: 'rgba( 255, 255, 255, 0.75 )'
     }
@@ -57,35 +57,35 @@ const createHandle = (
   return handleEl
 }
 
-export const updateResizer = ( 
-  bounds: Rect, handleSize: number, 
-  groupEl: SVGGElement = strictSelect<SVGGElement>( '#resizer' )
+export const updateResizer = (
+  bounds: Rect, handleSize: number,
+  groupEl: SVGGElement = strictSelect<SVGGElement>('#resizer')
 ) => {
-  const outlineEl = strictSelect<SVGRectElement>( '#outline', groupEl )
-  const outlineRect = insideRect( bounds )
+  const outlineEl = strictSelect<SVGRectElement>('#outline', groupEl)
+  const outlineRect = insideRect(bounds)
 
-  Object.assign( groupEl.dataset, rectToStringRect( bounds ) )
-  setRectElRect( outlineEl, outlineRect )
-  updateHandles( groupEl, bounds, handleSize )
+  Object.assign(groupEl.dataset, rectToStringRect(bounds))
+  setRectElRect(outlineEl, outlineRect)
+  updateHandles(groupEl, bounds, handleSize)
 }
 
-const updateHandles = ( 
-  groupEl: SVGGElement, bounds: Rect, handleSize: number 
+const updateHandles = (
+  groupEl: SVGGElement, bounds: Rect, handleSize: number
 ) => {
   yPositionNames.forEach(
     yName => {
-      const y = getYPosition( bounds, yName )
+      const y = getYPosition(bounds, yName)
       xPositionNames.forEach(
         xName => {
-          if( yName === 'yCenter' && xName === 'xCenter' ) return
+          if (yName === 'yCenter' && xName === 'xCenter') return
 
-          const x = getXPosition( bounds, xName )
+          const x = getXPosition(bounds, xName)
 
-          const handleEl = strictSelect<SVGRectElement>( 
-            `.handle.${ xName }.${ yName }`, groupEl
-          ) 
+          const handleEl = strictSelect<SVGRectElement>(
+            `.handle.${xName}.${yName}`, groupEl
+          )
 
-          updateHandle( handleEl, { x, y }, xName, yName, handleSize )
+          updateHandle(handleEl, { x, y }, xName, yName, handleSize)
         }
       )
     }
@@ -93,24 +93,24 @@ const updateHandles = (
 }
 
 const updateHandle = (
-  handleEl: SVGRectElement, 
+  handleEl: SVGRectElement,
   { x, y }: Point, xName: XPosition, yName: YPosition, handleSize: number
 ) => {
   const width = handleSize
   const height = handleSize
 
-  x -= width / 2 
+  x -= width / 2
   y -= height / 2
 
-  switch( xName ){
+  switch (xName) {
     case 'left': x += 1
     case 'right': x -= 0.5
   }
 
-  switch( yName ){
+  switch (yName) {
     case 'top': y += 1
     case 'bottom': y -= 0.5
   }
-  
-  setRectElRect( handleEl, { x, y, width, height } )
+
+  setRectElRect(handleEl, { x, y, width, height })
 }

@@ -15,7 +15,7 @@ export const handleAppClick = (
   const viewportEl = strictSelect<HTMLElement>('#viewport')
   const emitter = createPointerEmitter(viewportEl)
   const transformPoint = createTranslatePoint(state)
-  const options = Object.assign( {}, opts, { predicate } )
+  const options = Object.assign({}, opts, { predicate })
   let active = false
 
   predicate = options.predicate
@@ -29,16 +29,16 @@ export const handleAppClick = (
 
     click(position, button, mouseEvent)
   }
-  
+
   const handler: Handler = {
     name: () => name,
     enable: () => {
       active = true
-      emitter.tap.on( clickListener )
+      emitter.tap.on(clickListener)
     },
     disable: () => {
       active = false
-      emitter.tap.off( clickListener )
+      emitter.tap.off(clickListener)
     },
     isActive: () => active
   }

@@ -2,9 +2,9 @@ import { defaultGrid, defaultSnap } from './consts.js'
 import { createAppEls } from './views/app.js'
 import { updateBackgroundImagePattern } from './views/background-pattern.js'
 
-import { 
-  createDocumentEl, updateBackgroundImageSize, updateBodyTransform, 
-  updateDocumentSize, updateGridSize 
+import {
+  createDocumentEl, updateBackgroundImageSize, updateBodyTransform,
+  updateDocumentSize, updateGridSize
 } from './views/document.js'
 
 import { createInfo } from './views/info.js'
@@ -12,8 +12,8 @@ import { createLayers, updateLayersEl } from './views/layers.js'
 import { hideModal } from './views/modal.js'
 import { updateStyles } from './views/styles.js'
 
-import { 
-  createToolsEls, updateAppMode, updateSnapToGrid, updateVisualGrid 
+import {
+  createToolsEls, updateAppMode, updateSnapToGrid, updateVisualGrid
 } from './views/tools.js'
 
 import { createHandlers } from './handlers/create-handlers'
@@ -39,8 +39,8 @@ let isInitializing = false
 // suppress marking dirty on initial background image async load
 let suppressInitialBackgroundImage = false
 
-const markUnsavedIfReady = () => { 
-  if (!isInitializing) hasUnsavedChanges = true 
+const markUnsavedIfReady = () => {
+  if (!isInitializing) hasUnsavedChanges = true
 }
 
 const shouldPromptClose = () => hasUnsavedChanges
@@ -99,23 +99,23 @@ const newApp = (
     listenVisualGrid: g => { updateVisualGrid(g); markUnsavedIfReady() },
     listenViewSize: updateDocumentSize,
     listenDocumentSize: size => {
-      updateGridSize( size )
-      updateBackgroundImageSize( size )
+      updateGridSize(size)
+      updateBackgroundImageSize(size)
 
       const img = state.backgroundImage()
 
-      if( img !== undefined ){
-        updateBackgroundImagePattern( size, img )
+      if (img !== undefined) {
+        updateBackgroundImagePattern(size, img)
       }
     },
     listenViewTransform: updateBodyTransform,
-    
+
     // shouldn't someone be listening to this?
     listenCurrentStyle: noop,
 
     listenBackgroundImage: img => {
-      if( img !== undefined ){
-        updateBackgroundImagePattern( state.documentSize(), img )
+      if (img !== undefined) {
+        updateBackgroundImagePattern(state.documentSize(), img)
         if (suppressInitialBackgroundImage) {
           suppressInitialBackgroundImage = false
         } else {
@@ -128,9 +128,9 @@ const newApp = (
   const state = createState([], listeners)
 
   // needs state
-  listeners.listenCurrentStyle = () => updateStyles( state )
+  listeners.listenCurrentStyle = () => updateStyles(state)
 
-  updateStyles( state )
+  updateStyles(state)
 
   const handlers = createHandlers(state)
 
@@ -155,15 +155,15 @@ const newApp = (
 
   state.zoomToFit()
 
-  if( backgroundUri !== undefined ){
+  if (backgroundUri !== undefined) {
     const image = new Image()
 
     image.onload = () => {
-      state.backgroundImage( { image } )
+      state.backgroundImage({ image })
     }
-    
+
     image.src = backgroundUri
-  }  
+  }
 
   app = { appEl, viewportSectionEl, state, handlers }
 
@@ -184,11 +184,11 @@ const newApp = (
     if (!shouldPromptClose() || confirm('Leave without saving?')) closeApp()
   })
 
-  const newDocHandler = handleModalNewDocument( newApp )  
+  const newDocHandler = handleModalNewDocument(newApp)
 
   newButtonEl.addEventListener('click', () => {
     if (shouldPromptClose() && !confirm('Leave without saving?')) return
-    newDocHandler.enable()    
+    newDocHandler.enable()
   })
 
   openButtonEl.addEventListener('click', () => loadButtonEl.click())
@@ -203,7 +203,7 @@ const newApp = (
 
     const bgImage = state.backgroundImage()
 
-    if( bgImage !== undefined ){
+    if (bgImage !== undefined) {
       data.backgroundUri = bgImage.image.src
     }
 
@@ -261,12 +261,12 @@ const newApp = (
           documentSize = maybeDocument.documentSize
         }
 
-        if( typeof maybeDocument.backgroundUri === 'string' ){
+        if (typeof maybeDocument.backgroundUri === 'string') {
           backgroundUri = maybeDocument.backgroundUri
         }
 
         newApp({ rects, snap, grid, documentSize, backgroundUri })
-      } catch (err:any) {
+      } catch (err: any) {
         alert(err.message || 'An unknown error occurred')
       }
     },
@@ -286,7 +286,7 @@ const newApp = (
 
   headerEl.append(
     newButtonEl,
-    label({ for: 'load'},loadButtonEl,openButtonEl),
+    label({ for: 'load' }, loadButtonEl, openButtonEl),
     saveButtonEl
     //, closeButtonEl
   )

@@ -1,6 +1,6 @@
 import { Line, Point } from './types'
 
-export const lineToVector = ( 
+export const lineToVector = (
   { x1, y1, x2, y2 }: Line
 ): Point => ({
   x: x2 - x1,
@@ -16,16 +16,16 @@ export const createLine = (
 export const normalizeLine = (
   { x1: startX, y1: startY, x2: endX, y2: endY }: Line
 ): Line => {
-  const x1 = Math.min( startX, endX )
-  const x2 = Math.max( startX, endX )
-  const y1 = Math.min( startY, endY )
-  const y2 = Math.max( startY, endY )
+  const x1 = Math.min(startX, endX)
+  const x2 = Math.max(startX, endX)
+  const y1 = Math.min(startY, endY)
+  const y2 = Math.max(startY, endY)
 
   return { x1, y1, x2, y2 }
 }
 
-export const distance = ( line: Line ) => {
-  const { x, y } = lineToVector( line )
+export const distance = (line: Line) => {
+  const { x, y } = lineToVector(line)
 
-  return Math.sqrt( x * x + y * y )
+  return Math.sqrt(x * x + y * y)
 }

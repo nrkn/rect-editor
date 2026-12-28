@@ -37,8 +37,6 @@ export const handleSelectResizeDrag = (state: State) => {
 
       positions = getResizerPositions(positionsPoint) || null
 
-      //console.log('resize-drag positions', positions)
-
       if (positions !== null) {
         const [xPosition, yPosition] = positions
 
@@ -117,16 +115,11 @@ export const handleSelectResizeDrag = (state: State) => {
     const predictedWidth = newRight - newLeft
     const predictedHeight = newBottom - newTop
 
-    let flippedX = false
-    let flippedY = false
-
     if (predictedWidth < 0) {
-      flippedX = true
       positions[0] = xPos === 'left' ? 'right' : 'left'
     }
 
     if (predictedHeight < 0) {
-      flippedY = true
       positions[1] = yPos === 'top' ? 'bottom' : 'top'
     }
 

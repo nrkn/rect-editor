@@ -14,11 +14,11 @@ import { Commands } from '../commands/types'
 export const createCollection = <T extends ID>(
   initialElements: T[]
 ) => {
-  const { 
-    root, elMap, commands, events, on, off, tasks, orderActions, reorder 
+  const {
+    root, elMap, commands, events, on, off, tasks, orderActions, reorder
   } = initCollection<T>()
 
-  initialElements.forEach( tasks.addOne )
+  initialElements.forEach(tasks.addOne)
 
   const add = (elements: T[]) => {
     elements.forEach(tasks.addOne)
@@ -126,10 +126,10 @@ const initCollection = <T extends ID>() => {
 
   const tasks = createTasks(elMap, root)
   const orderActions = createOrderActions(elMap, root)
-  const reorder = createReorder( events, commands, root )  
+  const reorder = createReorder(events, commands, root)
 
-  return { 
-    root, elMap, commands, events, on, off, tasks, orderActions, reorder 
+  return {
+    root, elMap, commands, events, on, off, tasks, orderActions, reorder
   }
 }
 

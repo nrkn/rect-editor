@@ -3,15 +3,15 @@ import { Listener, TypedEventEmitter } from '../events/types'
 export type ID = { id: string }
 
 export type Collection<T extends ID> = {
-  add: ( elements: T[] ) => void
-  remove: ( ids: string [] ) => void
-  update: ( elements: T[] ) => void
-  toStart: ( ids: string[] ) => void
-  toEnd: ( ids: string[] ) => void
-  forward: ( ids: string[] ) => void
-  back: ( ids: string[] ) => void
-  has: ( id: string ) => boolean
-  get: ( id: string ) => T
+  add: (elements: T[]) => void
+  remove: (ids: string[]) => void
+  update: (elements: T[]) => void
+  toStart: (ids: string[]) => void
+  toEnd: (ids: string[]) => void
+  forward: (ids: string[]) => void
+  back: (ids: string[]) => void
+  has: (id: string) => boolean
+  get: (id: string) => T
   undo: () => boolean
   redo: () => boolean
   toArray: () => T[]
@@ -20,12 +20,12 @@ export type Collection<T extends ID> = {
 }
 
 export type CollectionListener<T extends ID> = {
-  add: ( listener: Listener<T[]> ) => void
-  remove: ( listener: Listener<string[]> ) => void
-  update: ( listener: Listener<T[]> ) => void
-  setOrder: ( listener: Listener<string[]> ) => void
-  undo: ( listener: Listener<void> ) => void
-  redo: ( listener: Listener<void> ) => void
+  add: (listener: Listener<T[]>) => void
+  remove: (listener: Listener<string[]>) => void
+  update: (listener: Listener<T[]>) => void
+  setOrder: (listener: Listener<string[]>) => void
+  undo: (listener: Listener<void>) => void
+  redo: (listener: Listener<void>) => void
 }
 
 export type AddCommand<T extends ID> = {
@@ -52,7 +52,7 @@ export type UpdateCommand<T extends ID> = {
 export type OrderCommand = {
   type: 'order'
   before: string[]
-  after: string[] 
+  after: string[]
 }
 
 export type CollectionCommand<T extends ID> = (
@@ -63,7 +63,7 @@ export type CollectionTasks<T extends ID> = {
   addOne: (element: T) => T
   removeOne: (id: string) => T
   updateOne: (element: T) => Update<T>
-  setOrder: ( ids: string[] ) => OrderCommand
+  setOrder: (ids: string[]) => OrderCommand
 }
 
 export type CollectionEvents<T extends ID> = {

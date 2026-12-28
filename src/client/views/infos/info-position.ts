@@ -4,10 +4,10 @@ import { createInfoNumLabel } from '../util'
 export const createPositionEl = () => {
   const fieldsetEl = fieldset(
     { id: 'position' },
-    legend( 'Cursor Position' ),
-    createInfoNumLabel( 'x', 'positionX' ),
-    createInfoNumLabel( 'y', 'positionY' )
+    legend('Cursor Position'),
+    createInfoNumLabel('x', 'positionX'),
+    createInfoNumLabel('y', 'positionY')
   )
-  
+
   return fieldsetEl
 }

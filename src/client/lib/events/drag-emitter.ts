@@ -7,7 +7,7 @@ import { DragEmitterOptions } from './types'
 export const createDragEmitter = (
   target: HTMLElement, options: Partial<DragEmitterOptions> = {}
 ) => {
-  const emitter = createPointerEmitter(target, options )
+  const emitter = createPointerEmitter(target, options)
 
   let dragLine: Line | null = null
 
@@ -15,31 +15,31 @@ export const createDragEmitter = (
   const dragging = createEmitter<Line>()
   const end = createEmitter<Line>()
 
-  const { transformPoint = ( p: Point ) => p } = options
+  const { transformPoint = (p: Point) => p } = options
 
   emitter.up.on(() => {
-    if( dragLine === null ) return
+    if (dragLine === null) return
 
-    end.emit( dragLine )
-    
+    end.emit(dragLine)
+
     dragLine = null
   })
 
   emitter.move.on(({ position, isDragging }) => {
     if (!isDragging) return
-    
-    const { x, y } = transformPoint( position )
+
+    const { x, y } = transformPoint(position)
 
     if (dragLine === null) {
       dragLine = { x1: x, y1: y, x2: x, y2: y }
 
-      start.emit( dragLine )
+      start.emit(dragLine)
     }
 
     dragLine.x2 = x
     dragLine.y2 = y
 
-    dragging.emit( dragLine )
+    dragging.emit(dragLine)
   })
 
   return { start, dragging, end }

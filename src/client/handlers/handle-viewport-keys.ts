@@ -30,7 +30,7 @@ export const handleViewportKeys = (state: State) => {
       zoomAtCenter(1.1)
     } else if (key === '-') {
       e.preventDefault()
-      
+
       zoomAtCenter(1 / 1.1)
     } else if (key === '*') {
       e.preventDefault()

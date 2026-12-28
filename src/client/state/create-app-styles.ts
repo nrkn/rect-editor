@@ -4,15 +4,15 @@ import { AppStyle } from '../types'
 const numHues = 18
 const numGreys = 6
 
-const deg = Math.floor( 360 / numHues )
-const value = Math.floor( 255 / numGreys )
+const deg = Math.floor(360 / numHues)
+const value = Math.floor(255 / numGreys)
 
 export const createAppStyles = () => {
   const createIndex = createNumericIndex()
 
   const createAppStyle = (prefix: string) => (color: string) => {
     const style: AppStyle = {
-      id: `${prefix}-${createIndex( prefix )}`,
+      id: `${prefix}-${createIndex(prefix)}`,
       type: prefix,
       data: color
     }
@@ -26,31 +26,31 @@ export const createAppStyles = () => {
   const appStyles: AppStyle[] = [
     ...greys.map(greyToAppStyle),
     ...hues.map(hueToAppStyle)
-  ]  
+  ]
 
   return appStyles
 }
 
-export const styleToFill = ( style: AppStyle, defaultOpacity: number ) => {
-  if( style.type === 'grey' ){
+export const styleToFill = (style: AppStyle, defaultOpacity: number) => {
+  if (style.type === 'grey') {
     const { data } = style
 
-    return `rgba(${ data },${ data },${ data },${ defaultOpacity })`
+    return `rgba(${data},${data},${data},${defaultOpacity})`
   }
 
-  if( style.type === 'hue' ){
+  if (style.type === 'hue') {
     const { data } = style
 
-    return `hsla(${ data },100%,50%,${ defaultOpacity })`
+    return `hsla(${data},100%,50%,${defaultOpacity})`
   }
 }
 
 const hues = createSequence(
   numHues,
-  i => String( Math.floor(i * deg) )
+  i => String(Math.floor(i * deg))
 )
 
 const greys = createSequence(
   numGreys,
-  i => String( 255 - i * value )
+  i => String(255 - i * value)
 )

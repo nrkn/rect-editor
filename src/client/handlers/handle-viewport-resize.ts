@@ -12,12 +12,12 @@ export const handleViewportResize = (state: State) => {
   }
 
   const enabler = () => {
-    document.body.addEventListener('resize', resize )
+    document.body.addEventListener('resize', resize)
   }
 
   const disabler = () => {
-    document.body.removeEventListener('resize', resize )
+    document.body.removeEventListener('resize', resize)
   }
 
-  return createHandler( 'viewport-resize', enabler, disabler )
+  return createHandler('viewport-resize', enabler, disabler)
 }

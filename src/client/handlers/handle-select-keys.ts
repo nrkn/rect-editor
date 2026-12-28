@@ -2,12 +2,12 @@ import { createHandler } from '../lib/handlers/create-handler'
 import { State } from '../types'
 import { getAllRectIds } from './util'
 
-export const handleSelectKeys = ( state: State ) => { 
-  const { 
+export const handleSelectKeys = (state: State) => {
+  const {
     get: getSelection, clear: clearSelection, add: addToSelection
   } = state.selector.actions
-  
-  const down = ( e: KeyboardEvent ) => {
+
+  const down = (e: KeyboardEvent) => {
     const lower = e.key.toLowerCase()
 
     if (state.keys.Control && lower === 'a') {
@@ -16,13 +16,13 @@ export const handleSelectKeys = ( state: State ) => {
       clearSelection()
 
       if (!state.keys.Shift) {
-        addToSelection( getAllRectIds() )
+        addToSelection(getAllRectIds())
       }
 
-      state.mode( 'select' )
+      state.mode('select')
     }
 
-    if (e.key === 'Delete' && state.mode() === 'select' ) {
+    if (e.key === 'Delete' && state.mode() === 'select') {
       e.preventDefault()
 
       const selectedIds = getSelection()
@@ -30,18 +30,18 @@ export const handleSelectKeys = ( state: State ) => {
       if (selectedIds.length === 0) return
 
       state.rects.remove(selectedIds)
-      
+
       clearSelection()
-    }   
+    }
   }
 
   const enabler = () => {
-    document.addEventListener( 'keydown', down )
+    document.addEventListener('keydown', down)
   }
 
   const disabler = () => {
-    document.removeEventListener( 'keydown', down )
+    document.removeEventListener('keydown', down)
   }
 
-  return createHandler( 'select-keys', enabler, disabler )
+  return createHandler('select-keys', enabler, disabler)
 }

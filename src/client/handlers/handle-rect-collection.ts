@@ -13,12 +13,12 @@ export const handleRectCollection = (
   const rectsEl = strictSelect<SVGGElement>('#rects')
 
   const add: Listener<AppRect[]> = rects => {
-    rects.forEach( r => {
-      const el = createAppRectEl( r )
+    rects.forEach(r => {
+      const el = createAppRectEl(r)
 
-      updateAppRectEl( state.styles, r, el )
+      updateAppRectEl(state.styles, r, el)
 
-      rectsEl.append( el )
+      rectsEl.append(el)
     })
 
     state.dirty = true

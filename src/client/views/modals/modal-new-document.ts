@@ -27,7 +27,7 @@ export const createModalNewDocument = () => {
 }
 
 export const getModalNewDocumentValue = () => {
-  const modalNewEl = strictSelect<HTMLFormElement>( '#modalNew' )
+  const modalNewEl = strictSelect<HTMLFormElement>('#modalNew')
 
   const widthEl = strictFormElement(
     modalNewEl, 'modalNewWidth'

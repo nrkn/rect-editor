@@ -5,7 +5,7 @@ import { handleAppDrag } from './helpers/handle-app-drag'
 import { DragEventType, OnHandleDrag } from '../lib/handlers/types'
 
 import {
-  createSelectGetDragType, createSnapTranslatePoint, createTranslatePoint, 
+  createSelectGetDragType, createSnapTranslatePoint, createTranslatePoint,
   getAppRects, getResizerPositions
 } from './util'
 
@@ -22,13 +22,11 @@ export const handleSelectMoveDrag = (state: State) => {
 
       if (getSelectDragType(e) !== 'move') return false
 
-      const transformPositionsPoint = createTranslatePoint( state)
+      const transformPositionsPoint = createTranslatePoint(state)
 
       const bounds = viewportEl.getBoundingClientRect()
       const positionsPoint = transformPositionsPoint(getPosition(e, bounds))
       const positions = getResizerPositions(positionsPoint)
-
-      //console.log( 'move-drag positions', positions )
 
       if (positions === undefined) return true
 

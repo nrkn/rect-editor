@@ -2,7 +2,6 @@ import { strictSelect } from '../lib/dom/util'
 import { State } from '../types'
 import { createHandler } from '../lib/handlers/create-handler'
 
-
 export const handleRectCollectionUndo = (state: State) => {
   const buttonEl = strictSelect<HTMLButtonElement>('#undo')
 

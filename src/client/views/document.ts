@@ -1,4 +1,4 @@
-import { defs, g, line, rect, svg } from '../lib/dom/s'
+import { defs, g, rect, svg } from '../lib/dom/s'
 import { attr, strictSelect } from '../lib/dom/util'
 import { ScaleTransform, Size } from '../lib/geometry/types'
 import { createBackgroundImagePattern } from './background-pattern'
@@ -34,10 +34,10 @@ export const updateGridSize = ({ width, height }: Size) => {
   attr(gridEl, { x: 0, y: 0, width, height })
 }
 
-export const updateBackgroundImageSize = ( size: Size) => {
+export const updateBackgroundImageSize = (size: Size) => {
   const el = strictSelect<SVGRectElement>('#backgroundImage')
 
-  attr(el, { x: 0, y: 0 }, size )
+  attr(el, { x: 0, y: 0 }, size)
 }
 
 export const updateBodyTransform = ({ x, y, scale }: ScaleTransform) => {

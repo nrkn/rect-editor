@@ -23,22 +23,21 @@ export const handleLayers = (state: State) => {
       el => el.value
     )
 
-    //console.log('layer fieldset changed')
     setSelection(ids)
   }
 
-  const clicks = new Map<HTMLButtonElement,(e: MouseEvent) => void>()
+  const clicks = new Map<HTMLButtonElement, (e: MouseEvent) => void>()
 
   const addClickEvent = (
     el: HTMLButtonElement, action: (ids: string[]) => void
   ) => {
-    clicks.set( el, e => {
+    clicks.set(el, e => {
       e.preventDefault()
 
       const ids = getSelection()
 
       action(ids)
-    })     
+    })
   }
 
   // the list is stored with topmost last
@@ -48,28 +47,28 @@ export const handleLayers = (state: State) => {
   addClickEvent(toBackEl, state.rects.toStart)
 
   const enabler = () => {
-    fieldsetEl.addEventListener('change', change )
-    
-    const pairs = [ ...clicks ]
+    fieldsetEl.addEventListener('change', change)
+
+    const pairs = [...clicks]
 
     pairs.forEach(
-      ([ el, listener ]) => {
-        el.addEventListener( 'click', listener )
+      ([el, listener]) => {
+        el.addEventListener('click', listener)
       }
-    ) 
+    )
   }
 
   const disabler = () => {
-    fieldsetEl.removeEventListener('change', change )
+    fieldsetEl.removeEventListener('change', change)
 
-    const pairs = [ ...clicks ]
+    const pairs = [...clicks]
 
     pairs.forEach(
-      ([ el, listener ]) => {
-        el.removeEventListener( 'click', listener )
+      ([el, listener]) => {
+        el.removeEventListener('click', listener)
       }
-    ) 
+    )
   }
 
-  return createHandler( 'layers', enabler, disabler )
+  return createHandler('layers', enabler, disabler)
 }

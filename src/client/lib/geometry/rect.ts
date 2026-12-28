@@ -213,10 +213,6 @@ export const scaleSidesRect = (
   return scaledRect
 }
 
-// make a page with a red cross, two guides in cx,cy
-// make a group of two rects, and get bounds
-// center the group on cx,cy
-// have a form that lets you change the origin and delta to preview
 export const scaleRectFrom = <T extends Rect>(
   bounds: Rect,
   appRect: T,
@@ -224,31 +220,6 @@ export const scaleRectFrom = <T extends Rect>(
   origin: Positions,
   maintainAspect = false
 ) => {
-  // rect = Object.assign(
-  //   {},
-  //   rect,
-  //   translateRect(rect, { x: -bounds.x, y: -bounds.y })
-  // )
-
-  // const newBoundsRect = sidesRectToRect(
-  //   growSidesRectByDelta(
-  //     rectToSidesRect(bounds), delta, origin
-  //   )
-  // )
-
-  // const scaleX = newBoundsRect.width / bounds.width
-  // const scaleY = newBoundsRect.height / bounds.height
-
-  // const scaled = scaleSidesRect(
-  //   rectToSidesRect(rect), { x: scaleX, y: scaleY }
-  // )
-
-  // Object.assign(
-  //   rect, translateRect(sidesRectToRect(scaled), bounds)
-  // )
-
-  // return rect
-
   const sidesRect = rectToSidesRect(bounds)
 
   let grown = growSidesRectByDelta(sidesRect, delta, origin)

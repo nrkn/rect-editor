@@ -7,13 +7,13 @@ import { handleAppRectDrag } from './helpers/handle-app-rect-drag'
 import { getPosition } from '../lib/handlers/util'
 import { selectActions } from '../state/select-actions'
 
-import { 
+import {
   createSelectGetDragType, createTranslatePoint, getResizerPositions
 } from './util'
 import { DragEventType } from '../lib/handlers/types'
 
 export const handleSelectDrag = (state: State) => {
-  const { toggleSelected, setSelected } = selectActions( state )
+  const { toggleSelected, setSelected } = selectActions(state)
 
   const viewportEl = strictSelect<HTMLElement>('#viewport')
   const rectsEl = strictSelect<SVGGElement>('#rects')
@@ -26,10 +26,10 @@ export const handleSelectDrag = (state: State) => {
       if (getSelectDragType(e) === 'move') return false
 
       const bounds = viewportEl.getBoundingClientRect()
-      const point = transformPoint( getPosition( e, bounds ) )
-      const positions = getResizerPositions( point )
-  
-      if( positions !== undefined ) return false      
+      const point = transformPoint(getPosition(e, bounds))
+      const positions = getResizerPositions(point)
+
+      if (positions !== undefined) return false
     }
 
     return true
@@ -54,9 +54,9 @@ export const handleSelectDrag = (state: State) => {
     })
 
     if (state.keys.Shift) {
-      toggleSelected( ids )
+      toggleSelected(ids)
     } else {
-      setSelected( ids )
+      setSelected(ids)
     }
   }
 

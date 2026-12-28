@@ -1,5 +1,5 @@
-import { 
-  CollectionCommand, CollectionEvents, CollectionTasks, ID 
+import {
+  CollectionCommand, CollectionEvents, CollectionTasks, ID
 } from './types'
 
 export const undoCommand = <T extends ID>(

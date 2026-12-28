@@ -6,9 +6,9 @@ import { Rect, ScaleTransform, Size } from './lib/geometry/types'
 import { Handler } from './lib/handlers/types'
 import { Selector } from './lib/select/types'
 
-export type AppMode = typeof appModes[ number ]
+export type AppMode = typeof appModes[number]
 
-export type StateFn<T> = ( value?: T ) => T
+export type StateFn<T> = (value?: T) => T
 
 export type State = {
   mode: StateFn<AppMode>
@@ -20,14 +20,14 @@ export type State = {
   viewTransform: StateFn<ScaleTransform>
   documentSize: StateFn<Size>
   currentStyleId: StateFn<string>
-  backgroundImage: StateFn<BackgroundImage|undefined>
-  styles: Collection<AppStyle>  
+  backgroundImage: StateFn<BackgroundImage | undefined>
+  styles: Collection<AppStyle>
   rects: Collection<AppRect>
   selector: Selector
-  keys: Record<string,boolean>
+  keys: Record<string, boolean>
   dirty: boolean
   zoomToFit: () => void
-  zoomAt: ( transform: ScaleTransform ) => void  
+  zoomAt: (transform: ScaleTransform) => void
 }
 
 export type StateListeners = {
@@ -38,7 +38,7 @@ export type StateListeners = {
   listenDocumentSize: Listener<Size>
   listenViewTransform: Listener<ScaleTransform>
   listenCurrentStyle: Listener<string>
-  listenBackgroundImage: Listener<BackgroundImage|undefined>
+  listenBackgroundImage: Listener<BackgroundImage | undefined>
 }
 
 export type BackgroundImage = {
@@ -48,8 +48,8 @@ export type BackgroundImage = {
   top?: string
 }
 
-export type AppRect = Rect & { 
-  id: string 
+export type AppRect = Rect & {
+  id: string
   'data-style': string
 }
 
@@ -71,5 +71,5 @@ export type App = {
   appEl: Element
   viewportSectionEl: Element
   state: State
-  handlers: Map<string,Handler>
+  handlers: Map<string, Handler>
 }

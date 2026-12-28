@@ -1,10 +1,10 @@
 import { cursorStates } from './consts'
 
-export type ElementAttributes = Record<string,any> & {
-  style?: string | Partial<CSSStyleDeclaration> 
+export type ElementAttributes = Record<string, any> & {
+  style?: string | Partial<CSSStyleDeclaration>
 }
 
-export type StyleDefinitions = Record<string,any>
+export type StyleDefinitions = Record<string, any>
 
 export type SArg = SVGElement | string | ElementAttributes
 
@@ -22,4 +22,4 @@ export interface StrictSelect {
   ): E
 }
 
-export type CursorStates = typeof cursorStates[ number ]
+export type CursorStates = typeof cursorStates[number]

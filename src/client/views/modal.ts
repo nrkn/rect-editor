@@ -7,7 +7,7 @@ export const createModal = () => {
     { id: 'modal' },
     div(
       { id: 'modal-contents' },
-      button({ id: 'close-modal', type: 'button' }, 'Close' )      
+      button({ id: 'close-modal', type: 'button' }, 'Close')
     )
   )
 
@@ -15,27 +15,27 @@ export const createModal = () => {
 }
 
 export const hideModal = () => {
-  const modalEl = strictSelect<HTMLElement>( '#modal' )
+  const modalEl = strictSelect<HTMLElement>('#modal')
 
   modalEl.style.display = 'none'
 }
 
 export const showModal = () => {
-  const modalEl = strictSelect<HTMLElement>( '#modal' )
+  const modalEl = strictSelect<HTMLElement>('#modal')
 
   modalEl.style.display = 'flex'
 }
 
-export const updateModal = ( ...contents: ( Node | string )[] ) => {
-  const contentsEl = strictSelect<HTMLElement>( '#modal-contents' )
+export const updateModal = (...contents: (Node | string)[]) => {
+  const contentsEl = strictSelect<HTMLElement>('#modal-contents')
 
-  contentsEl.childNodes.forEach( node => {
-    if( isElement( node ) ){
-      if( node.id === 'close-modal' ) return
+  contentsEl.childNodes.forEach(node => {
+    if (isElement(node)) {
+      if (node.id === 'close-modal') return
     }
 
     node.remove()
   })
 
-  contentsEl.append( ...contents )
+  contentsEl.append(...contents)
 }

@@ -27,26 +27,26 @@ export const handleModal = <T>(
     showModal()
 
     contents.addEventListener('submit', submit)
-    
-    if( isClosable ){
+
+    if (isClosable) {
       document.addEventListener('keydown', esc)
       document.addEventListener('click', closeOnClick)
-      closeButtonEl.addEventListener('click', close)  
+      closeButtonEl.addEventListener('click', close)
     }
   }
 
   const disablers = () => {
     contents.removeEventListener('submit', submit)
 
-    if( isClosable ){
+    if (isClosable) {
       document.removeEventListener('keydown', esc)
       document.removeEventListener('click', closeOnClick)
-      closeButtonEl.removeEventListener('click', close) 
+      closeButtonEl.removeEventListener('click', close)
     }
 
     contents.remove()
 
-    hideModal()    
+    hideModal()
   }
 
   const close = () => {
@@ -65,5 +65,5 @@ export const handleModal = <T>(
     }
   }
 
-  return createHandler( name, enablers, disablers )
+  return createHandler(name, enablers, disablers)
 }

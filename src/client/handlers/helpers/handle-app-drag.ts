@@ -6,7 +6,7 @@ import { handleDrag } from '../../lib/handlers/handle-drag'
 
 export const handleAppDrag = (
   name: string,
-  state: State, 
+  state: State,
   onDrag: OnHandleDrag,
   opts: Partial<DragOptions>
 ) => {
@@ -14,33 +14,29 @@ export const handleAppDrag = (
 
   const { onStart, onEnd } = opts
 
-  const onDragWrapped: OnHandleDrag = ( start, end, prev ) => {
-    onDrag( start, end, prev )
-    //console.log( name, 'dragging' )
+  const onDragWrapped: OnHandleDrag = (start, end, prev) => {
+    onDrag(start, end, prev)
   }
 
-  const onDragStart: OnHandleDrag = ( start, end, prev ) => {
-    if( onStart !== undefined ){
-      onStart( start, end, prev )
+  const onDragStart: OnHandleDrag = (start, end, prev) => {
+    if (onStart !== undefined) {
+      onStart(start, end, prev)
     }
-
-    //console.log( name, 'drag start', start )
   }
 
-  const onDragEnd: OnHandleDrag = ( start, end, prev ) => {
-    if( onEnd !== undefined ){
-      onEnd( start, end, prev )
+  const onDragEnd: OnHandleDrag = (start, end, prev) => {
+    if (onEnd !== undefined) {
+      onEnd(start, end, prev)
     }
-    //console.log( name, 'drag end', start, end )
   }
 
   const defaultOptions: Partial<DragOptions> = {
-    transformPoint: createTranslatePoint( state )
+    transformPoint: createTranslatePoint(state)
   }
 
-  const options = Object.assign( 
-    {}, 
-    defaultOptions, 
+  const options = Object.assign(
+    {},
+    defaultOptions,
     opts,
     {
       onStart: onDragStart,
@@ -48,5 +44,5 @@ export const handleAppDrag = (
     }
   )
 
-  return handleDrag( name, viewportEl, onDragWrapped, options )
+  return handleDrag(name, viewportEl, onDragWrapped, options)
 }

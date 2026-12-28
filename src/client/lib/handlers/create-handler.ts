@@ -6,14 +6,14 @@ export const createHandler = (
   let active = false
 
   const enable = () => {
-    if( active ) return 
+    if (active) return
 
     enabler()
     active = true
   }
 
-  const disable  = () => {
-    if( !active ) return
+  const disable = () => {
+    if (!active) return
 
     disabler()
     active = false

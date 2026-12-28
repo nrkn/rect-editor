@@ -32,8 +32,8 @@ export const createHandlers = (state: State) => {
   const handlers = new Map<string, Handler>()
 
   const addHandler = (handler: Handler) => {
-    if( handlers.has( handler.name() ) ){
-      console.warn( 'Duplicate name', handler.name() )
+    if (handlers.has(handler.name())) {
+      console.warn('Duplicate name', handler.name())
     }
 
     handlers.set(handler.name(), handler)
@@ -66,7 +66,7 @@ export const createHandlers = (state: State) => {
   addHandler(handleRectCollectionUndo(state))
   addHandler(handleRectCollection(state))
 
-  addHandler(handleSelectChange(state)) 
+  addHandler(handleSelectChange(state))
   addHandler(handleSelectClick(state))
   addHandler(handleSelectDrag(state))
   addHandler(handleSelectKeys(state))
@@ -86,5 +86,3 @@ export const createHandlers = (state: State) => {
 
   return handlers
 }
-
-

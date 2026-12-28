@@ -9,17 +9,17 @@ export const createAppRectEl = (appRect: AppRect) => {
     { fill: 'rgba( 255, 255, 255, 0.5 )', stroke: 'rgba( 0, 0, 0, 0.5 )' }
   )
 
-  attr( appRectEl, appRect )
+  attr(appRectEl, appRect)
 
   return appRectEl
 }
 
 export const updateAppRectEl = (
   styles: Collection<AppStyle>,
-  appRect: AppRect,  
+  appRect: AppRect,
   appRectEl = strictSelect<SVGRectElement>(`#${appRect.id}`)
 ) => {
-  const fill = appRectToFill( styles, appRect, 0.75 )
+  const fill = appRectToFill(styles, appRect, 0.75)
 
   attr(appRectEl, appRect, { fill })
 }

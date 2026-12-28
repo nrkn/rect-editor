@@ -36,12 +36,12 @@ export const handleSelectClick = (state: State) => {
     }
   }
 
-  const predicate: ClickPredicate = ( _point, button ) => {
+  const predicate: ClickPredicate = (_point, button) => {
     if (state.mode() !== 'select') return false
     if (button !== 0) return false
-    
+
     return true
   }
 
-  return handleAppClick( 'select-click', state, click, predicate )
+  return handleAppClick('select-click', state, click, predicate)
 }

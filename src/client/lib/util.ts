@@ -1,5 +1,3 @@
-import { getKeys } from './dom/util'
-
 export const randomId = () =>
   createSequence(16, randomChar).join('')
 
@@ -30,19 +28,19 @@ export const assertUnique = <T>(map: Map<T, any>, key: T) => {
 export const clone = <T>(value: T): T =>
   JSON.parse(JSON.stringify(value))
 
-export const noop = () => {}
+export const noop = () => { }
 
-export const createNumericIndex = ( start = 0 ) => {
-  const ids = new Map<string,number>()
+export const createNumericIndex = (start = 0) => {
+  const ids = new Map<string, number>()
 
-  const getNext = ( name: string ) => {
-    let index = ids.get( name )
+  const getNext = (name: string) => {
+    let index = ids.get(name)
 
-    if( index === undefined ){
+    if (index === undefined) {
       index = start
     }
 
-    ids.set( name, index + 1 )
+    ids.set(name, index + 1)
 
     return index
   }

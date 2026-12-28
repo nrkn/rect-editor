@@ -3,16 +3,19 @@ html {
   font-size: 80%;
 }
 
-*, *:before, *:after {
+*,
+*:before,
+*:after {
   box-sizing: inherit;
 }
 
 body {
-  font-family: sans-serif;  
+  font-family: sans-serif;
   margin: 0;
 }
 
-html, body {
+html,
+body {
   height: 100%;
   overflow: hidden;
 }
@@ -30,15 +33,16 @@ button {
   display: grid;
   grid-template-rows: auto 1fr auto;
   height: 100%;
-  overflow: hidden;  
+  overflow: hidden;
   position: relative;
 }
 
-#app > header, #app > footer {
+#app>header,
+#app>footer {
   padding: 1rem;
 }
 
-#app > header {
+#app>header {
   background-color: #39f;
   color: #fff;
   display: flex;
@@ -47,7 +51,7 @@ button {
   gap: 0.5rem;
 }
 
-#app > footer {
+#app>footer {
   background-color: #eee;
   border-top: 1px solid #bbb;
   display: flex;
@@ -55,20 +59,20 @@ button {
   flex-wrap: wrap;
 }
 
-#app > header h1 {
+#app>header h1 {
   font-size: 1.25rem;
   font-weight: normal;
   margin: 0;
   margin-right: 0.5rem;
 }
 
-#app > footer {
+#app>footer {
   display: grid;
   grid-template-columns: auto auto 1fr;
   gap: 1rem;
 }
 
-#app > footer p {
+#app>footer p {
   margin: auto 0;
 }
 
@@ -95,14 +99,18 @@ button {
   flex-wrap: wrap;
 }
 
-#pointerMode label, #snapToGrid label, #visualGrid label {
+#pointerMode label,
+#snapToGrid label,
+#visualGrid label {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 0.25rem;
 }
 
-#pointerMode fieldset, #snapToGrid fieldset, #visualGrid fieldset {
+#pointerMode fieldset,
+#snapToGrid fieldset,
+#visualGrid fieldset {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -116,7 +124,7 @@ button {
 
 #styles {
   display: grid;
-  grid-template-columns: repeat( 3, auto );
+  grid-template-columns: repeat(3, auto);
   gap: 0.5rem
 }
 
@@ -133,7 +141,7 @@ button {
 
 #layers {
   height: 100%;
-  overflow: auto;  
+  overflow: auto;
   padding: 1rem;
 }
 
@@ -227,11 +235,11 @@ main {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: rgba( 255, 255, 255, 0.75 );
+  background: rgba(255, 255, 255, 0.75);
   display: flex;
 }
 
-#modal > div {
+#modal>div {
   background: #fff;
   padding: 1rem;
   width: auto;

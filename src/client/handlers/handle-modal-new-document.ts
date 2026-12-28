@@ -6,7 +6,7 @@ export const handleModalNewDocument = (
   newApp: (options?: Partial<DocumentData>) => void
 ) => {
   const modalNewEl = createModalNewDocument()
-  
+
   return handleModal(
     'modal-new-document',
     modalNewEl,
