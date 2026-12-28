@@ -49,6 +49,7 @@ Quality / Polish
 - [x] Smooth exponential wheel zoom
 - [x] Correct zoom-to-fit centering & minScale clamp
 - [x] Fixed pan drag scaling jump
+- [x] Hold Shift while drawing to make a square
 - [x] Aspect ratio resize with Shift
 - [ ] Dirty tracking of style changes (currently not tracked)
 - [ ] Inertial panning / double-click zoom

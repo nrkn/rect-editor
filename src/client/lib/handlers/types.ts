@@ -34,6 +34,7 @@ export type DragOptions = {
   onEnd: OnHandleDrag
   transformPoint: DragTransformPoint
   predicate: DragPredicate
+  redrawOnKey?: string
 }
 
 export type DragTransformPoint = ( p: Point ) => Point

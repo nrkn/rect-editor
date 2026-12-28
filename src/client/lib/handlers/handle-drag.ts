@@ -7,7 +7,7 @@ export const handleDrag: HandleDrag = (
   name: string, el, onDrag, opts 
 ) => {
   const {
-    onStart, onEnd, transformPoint, predicate
+    onStart, onEnd, transformPoint, predicate, redrawOnKey
   } = Object.assign( {}, defaultOptions, opts )
   
   let start: Point | null = null
@@ -36,6 +36,14 @@ export const handleDrag: HandleDrag = (
     onDrag( start, end, prev )
   }
 
+  const keyChange = ( e: KeyboardEvent ) => {
+    if ( e.key !== redrawOnKey || e.repeat ) return
+    if ( !start || !end || start === end ) return
+
+    // The pointer hasn't moved, so the previous point is the current one.
+    onDrag( start, end, end )
+  }
+
   const up = ( e: MouseEvent ) => {
     if ( !predicate( e, 'end' ) ) return
 
@@ -52,12 +60,23 @@ export const handleDrag: HandleDrag = (
     el.addEventListener( 'mousedown', down )
     el.addEventListener( 'mousemove', move )
     el.addEventListener( 'mouseup', up )
+
+    if ( redrawOnKey ) {
+      // Let the document key handlers update the key state first.
+      window.addEventListener( 'keydown', keyChange )
+      window.addEventListener( 'keyup', keyChange )
+    }
   }
 
   const disabler = () => {
     el.removeEventListener( 'mousedown', down )
     el.removeEventListener( 'mousemove', move )
     el.removeEventListener( 'mouseup', up )
+
+    if ( redrawOnKey ) {
+      window.removeEventListener( 'keydown', keyChange )
+      window.removeEventListener( 'keyup', keyChange )
+    }
 
     start = null
     prev = null

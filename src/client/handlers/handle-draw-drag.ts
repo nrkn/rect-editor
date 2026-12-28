@@ -43,7 +43,8 @@ export const handleDrawDrag = (state: State) => {
     state.rects.add([ appRect ])    
   }
 
-  return handleAppRectDrag( 
-    'draw-drag', state, predicate, transformPoint, createDrawDragRect, onEndRect 
+  return handleAppRectDrag(
+    'draw-drag', state, predicate, transformPoint, createDrawDragRect, onEndRect,
+    { squareOnShift: true }
   )
 }

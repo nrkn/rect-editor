@@ -11,7 +11,8 @@ export const handleAppRectDrag = (
   predicate: DragPredicate,
   transformPoint: DragTransformPoint,
   createDragRect: () => SVGRectElement,
-  onEndRect: (rect: Rect) => void
+  onEndRect: (rect: Rect) => void,
+  { squareOnShift = false } = {}
 ) => {
   const rectsEl = strictSelect<SVGGElement>('#rects')
 
@@ -29,7 +30,7 @@ export const handleAppRectDrag = (
       rectsEl.after(rectEl)
     }
 
-    dragRect = getDragRect(start, end)
+    dragRect = getDragRect(start, end, squareOnShift && state.keys.Shift)
     attr(rectEl, dragRect)
   }
 
@@ -46,19 +47,29 @@ export const handleAppRectDrag = (
     dragRect = null
   }
 
-  return handleAppDrag(
-    name, state, onDrag, { onStart, onEnd, transformPoint, predicate }
-  )
+  return handleAppDrag(name, state, onDrag, {
+    onStart, onEnd, transformPoint, predicate,
+    redrawOnKey: squareOnShift ? 'Shift' : undefined
+  })
 }
 
-const getDragRect = (start: Point, end: Point) => {
+const getDragRect = (start: Point, end: Point, square: boolean): Rect => {
   const line = normalizeLine(createLine(start, end))
 
   const { x1: x, y1: y } = line
   const width = line.x2 - line.x1
   const height = line.y2 - line.y1
 
-  const rect: Rect = { x, y, width, height }
+  if (square) {
+    const side = Math.max(width, height)
 
-  return rect
+    return {
+      x: end.x < start.x ? start.x - side : start.x,
+      y: end.y < start.y ? start.y - side : start.y,
+      width: side,
+      height: side
+    }
+  }
+
+  return { x, y, width, height }
 }
